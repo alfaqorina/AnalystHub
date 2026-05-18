@@ -181,7 +181,17 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/panduan', [PanduanController::class, 'index'])->name('panduan.index');
     Route::get('/hubungi-kami', [ContactController::class, 'index'])->name('kontak.index');
     Route::post('/hubungi-kami', [ContactController::class, 'store'])->name('kontak.store');
-
+    Route::get('/bikin-jembatan-storage', function () {
+        $targetFolder = storage_path('app/public');
+        $linkFolder = $_SERVER['DOCUMENT_ROOT'] . '/storage';
+        
+        if (!file_exists($linkFolder)) {
+            symlink($targetFolder, $linkFolder);
+            return 'Selamat! Jembatan storage berhasil dibuat secara manual tanpa terminal.';
+        }
+        
+        return 'Jembatan storage ternyata sudah ada sebelumnya.';
+    });
 }); // End Middleware Auth
 
 /*
